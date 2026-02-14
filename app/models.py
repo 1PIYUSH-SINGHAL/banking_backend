@@ -13,4 +13,4 @@ class Account:
     
     @staticmethod
     def fromDict(data:dict):
-        return Account[data["id"], data["name"], data["balance"]]
+        return Account(data["id"], data["name"], data["balance"])
