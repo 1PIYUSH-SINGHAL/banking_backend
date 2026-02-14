@@ -21,7 +21,7 @@ def deposit(account_id: int, amount: float):
 def withdraw(account_id: int, amount: float):
     accounts = loadAccount()
     for acc in accounts:
-        if acc.account_id == account_id:
+        if acc.id == account_id:
             if acc.balance >= amount:
                 acc.balance -= amount
                 saveAccount(accounts)
@@ -33,6 +33,6 @@ def withdraw(account_id: int, amount: float):
 def get_account(account_id: int):
     accounts = loadAccount()
     for acc in accounts:
-        if acc.account_id == account_id:
+        if acc.id == account_id:
             return acc
     return None

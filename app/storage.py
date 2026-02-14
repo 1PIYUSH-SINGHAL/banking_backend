@@ -7,10 +7,14 @@ DATA_FILE = "data.json"
 def loadAccount():
     if not os.path.exists(DATA_FILE):
         return []
-    
+
     with open(DATA_FILE, "r") as file:
-        data = json.load(file)
-        return [Account.fromDict(acc) for acc in data]
+        try:
+            data = json.load(file)
+        except json.JSONDecodeError:
+            return []
+
+    return [Account(**acc) for acc in data]
 
 def saveAccount(accounts):
     with open(DATA_FILE, "w") as file:
